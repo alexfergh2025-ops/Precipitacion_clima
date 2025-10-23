@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
+    <h1 class="text-2xl font-bold text-center mb-6 flex items-center justify-center"><i class="fas fa-lock mr-2 text-blue-600"></i>Iniciar Sesión</h1>
+    <form method="POST" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium mb-2">Usuario</label>
+            <input type="text" name="nombre" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+            <label class="block text-sm font-medium mb-2">Contraseña</label>
+            <input type="password" name="contrasena" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 flex items-center justify-center">
+            <i class="fas fa-sign-in-alt mr-2"></i>Entrar
+        </button>
+    </form>
+    <p class="text-center mt-4"><a href="{{ url_for('registrar') }}" class="text-blue-600 hover:underline">¿No tienes cuenta? Regístrate</a></p>
+</div>
+{% endblock %}

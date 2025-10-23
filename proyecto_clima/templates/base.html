@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Predictor Climático ML{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <nav class="bg-blue-600 p-4 text-white shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold"><i class="fas fa-cloud-sun mr-2"></i>Predictor ML</h1>
+            {% if session.user %}
+                <div class="flex items-center">
+                    <span class="mr-4">Hola, {{ session.user }}!</span>
+                    <a href="{{ url_for('dashboard') }}" class="mr-4 hover:underline"><i class="fas fa-tachometer-alt mr-1"></i>Dashboard</a>
+                    <a href="{{ url_for('reporte') }}" class="mr-4 hover:underline"><i class="fas fa-chart-bar mr-1"></i>Reporte</a>
+                    <a href="{{ url_for('logout') }}" class="bg-red-500 px-3 py-1 rounded hover:bg-red-600"><i class="fas fa-sign-out-alt mr-1"></i>Logout</a>
+                </div>
+            {% else %}
+                <div>
+                    <a href="{{ url_for('login') }}" class="mr-4 hover:underline"><i class="fas fa-sign-in-alt mr-1"></i>Login</a>
+                    <a href="{{ url_for('registrar') }}" class="bg-green-500 px-3 py-1 rounded hover:bg-green-600"><i class="fas fa-user-plus mr-1"></i>Registrar</a>
+                </div>
+            {% endif %}
+        </div>
+    </nav>
+    
+    <main class="container mx-auto py-8 px-4 max-w-6xl">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="mb-4">
+                    {% for message in messages %}
+                        <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded mb-2">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md">
+    <h1 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-edit mr-2 text-indigo-600"></i>Editar Registro ID {{ record.id }}</h1>
+    <form method="POST" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-sm font-medium mb-2">Fecha</label>
+                <input type="date" name="fecha" value="{{ record.fecha }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Hora</label>
+                <input type="time" name="hora" value="{{ record.hora }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Temperatura (°C)</label>
+                <input type="number" name="temperatura" step="0.1" value="{{ record.temperatura }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Temp Max Diaria (°C)</label>
+                <input type="number" name="temp_max_diaria" step="0.1" value="{{ record.temp_max_diaria }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Temp Min Diaria (°C)</label>
+                <input type="number" name="temp_min_diaria" step="0.1" value="{{ record.temp_min_diaria }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Prob Lluvia (%)</label>
+                <input type="number" name="prob_lluvia" value="{{ record.prob_lluvia }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Precipitación (mm)</label>
+                <input type="number" name="precipitacion" step="0.1" value="{{ record.precipitacion }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-2">Viento (km/h)</label>
+                <input type="number" name="viento" step="0.1" value="{{ record.viento }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium mb-2">Humedad (%)</label>
+                <input type="number" name="humedad" value="{{ record.humedad }}" required class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+        </div>
+        <div class="flex justify-end space-x-4">
+            <a href="{{ url_for('dashboard') }}" class="bg-gray-500 text-white px-6 py-3 rounded-md hover:bg-gray-600 flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i>Cancelar
+            </a>
+            <button type="submit" class="bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 flex items-center">
+                <i class="fas fa-save mr-2"></i>Actualizar
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

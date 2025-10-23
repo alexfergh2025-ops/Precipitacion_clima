@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Predicción Principal - Arriba -->
+<div class="bg-white p-6 rounded-lg shadow-md mb-8">
+    <h2 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-magic mr-2 text-blue-600"></i>Predicción ML para Mañana</h2>
+    <a href="{{ url_for('dashboard', predict=1) }}" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 mb-4 flex items-center inline-block">
+        <i class="fas fa-bolt mr-2"></i>Generar Predicción
+    </a>
+    {% if temp %}
+        <div class="text-center p-6 bg-gradient-to-r {% if weather == 'Soleado' %}from-yellow-200 to-orange-200{% else %}from-gray-200 to-blue-200{% endif %} rounded-lg">
+            <i class="fas {% if weather == 'Soleado' %}fa-sun{% else %}fa-cloud-rain{% endif %} text-6xl mb-4"></i>
+            <h3 class="text-3xl font-bold mb-2">{{ temp }}°C Promedio</h3>
+            <p class="text-xl text-gray-700">{{ weather }}</p>
+            <small class="block mt-2 text-gray-500">Basado en red neuronal (24h autoregresivas)</small>
+        </div>
+        <script>window.scrollTo(0, 0);</script>
+    {% else %}
+        <p class="text-gray-500 text-center">Clic arriba para ver la predicción ML.</p>
+    {% endif %}
+</div>
+
+<!-- Form Agregar - Continuación -->
+<div class="bg-white p-6 rounded-lg shadow-md mb-8">
+    <h2 class="text-xl font-bold mb-4"><i class="fas fa-plus mr-2 text-green-600"></i>Agregar Registros (Mín. 5)</h2>
+    <form method="POST" action="{{ url_for('add_clima') }}" id="add-form" class="space-y-4">
+        <div id="fields" class="space-y-4">
+            {% for i in range(1, 6) %}
+            <div class="grid grid-cols-4 gap-4">
+                <input type="date" name="fecha{{ i }}" required class="p-2 border rounded">
+                <input type="time" name="hora{{ i }}" required class="p-2 border rounded">
+                <input type="number" name="temperatura{{ i }}" step="0.1" placeholder="Temp" required class="p-2 border rounded">
+                <input type="number" name="prob_lluvia{{ i }}" placeholder="Prob %" required class="p-2 border rounded">
+            </div>
+            {% endfor %}
+        </div>
+        <input type="hidden" name="num_registros" value="5">
+        <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700"><i class="fas fa-save mr-2"></i>Agregar</button>
+    </form>
+</div>
+
+<!-- Tabla de Datos - Abajo -->
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+    <h2 class="text-xl font-bold p-6 border-b"><i class="fas fa-table mr-2 text-gray-600"></i>Datos Climáticos</h2>
+    <div class="overflow-x-auto">
+        <table class="w-full table-auto">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fecha</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Hora</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Temp (°C)</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Prob Lluvia (%)</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for row in data.iterrows() %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ row[1].id }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ row[1].fecha }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ row[1].hora }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ row[1].temperatura }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ row[1].prob_lluvia }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <a href="{{ url_for('editar', record_id=row[1].id) }}" class="text-indigo-600 hover:text-indigo-900 mr-4">
+                            <i class="fas fa-edit"></i> Editar
+                        </a>
+                        <a href="{{ url_for('delete_clima', record_id=row[1].id) }}" onclick="return confirm('¿Eliminar?')" class="text-red-600 hover:text-red-900">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
